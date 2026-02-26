@@ -3,81 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Friedrich Werner | Private Network</title>
+    <title>FW | Private High-Value Network</title>
     <style>
-        /* Modern Dark Terminal Theme */
+        /* Base Theme */
         body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .terminal { background: #161b22; border: 1px solid #30363d; border-radius: 12px; width: 100%; max-width: 450px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .terminal { background: #161b22; border: 1px solid #30363d; border-radius: 12px; width: 100%; max-width: 420px; padding: 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
         
-        /* Fixture Cards */
-        .match-card { background: #0d1117; padding: 15px; border-radius: 8px; border-left: 4px solid #58a6ff; margin-bottom: 15px; }
-        .match-card h4 { margin: 0 0 5px 0; color: #f1e05a; }
-        .status { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; }
+        /* Premium Results Styling */
+        .match-card { background: #0d1117; padding: 15px; border-radius: 8px; border-left: 4px solid #f1e05a; margin-bottom: 15px; }
+        .odds-banner { background: linear-gradient(135deg, #f1e05a 0%, #d4af37 100%); color: #0d1117; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px; font-weight: bold; }
         
-        /* PIN & Error Styling */
-        input { width: 100%; padding: 14px; margin: 15px 0; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: white; text-align: center; font-size: 18px; letter-spacing: 4px; outline: none; }
-        .error-box { background: rgba(248, 81, 73, 0.1); border: 1px solid #f85149; color: #f85149; padding: 12px; border-radius: 6px; display: none; margin-bottom: 15px; font-size: 14px; text-align: center; }
-        .invalid-input { border-color: #f85149 !important; }
-        
-        .btn { background: #238636; color: white; border: none; width: 100%; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
-        .btn:hover { background: #2ea043; }
+        /* UI Elements */
+        input { width: 100%; padding: 14px; margin: 15px 0; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: white; text-align: center; font-size: 18px; letter-spacing: 4px; outline: none; box-sizing: border-box; }
+        .btn { background: #238636; color: white; border: none; width: 100%; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .error { color: #f85149; font-size: 13px; text-align: center; display: none; margin-bottom: 10px; border: 1px solid #f85149; padding: 8px; border-radius: 5px; background: rgba(248, 81, 73, 0.1); }
 
-        /* Hidden Sections */
-        #results-area { display: none; }
+        /* Loading Spinner Animation */
+        .spinner { border: 4px solid rgba(255, 255, 255, 0.1); border-left-color: #f1e05a; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Hidden by Default */
+        #loading-view, #results-view { display: none; }
     </style>
 </head>
 <body>
 
 <div class="terminal">
     <div id="auth-view">
-        <h2 style="text-align: center; margin-top: 0;">🔐 Private Network</h2>
-        
-        <div class="match-card">
-            <span class="status">Copa Libertadores</span>
-            <h4>Tolima vs. Deportivo Táchira</h4>
-        </div>
-
-        <div class="match-card">
-            <span class="status">UEFA Europa League</span>
-            <h4>Bologna vs. Brann</h4>
-        </div>
-
-        <div class="match-card" style="margin-bottom: 25px;">
-            <span class="status">UEFA Europa League</span>
-            <h4>Genk vs. Dinamo Zagreb</h4>
-        </div>
-
-        <div id="error-msg" class="error-box">⚠️ Invalid PIN. Please input right details.</div>
-        
+        <h2 style="text-align: center; margin-top: 0;">🔐 Private Gate</h2>
+        <p style="text-align: center; font-size: 14px; color: #8b949e;">Authorization required for high-value data.</p>
+        <div id="error-msg" class="error">⚠️ Invalid PIN. Please input right details.</div>
         <input type="password" id="pinInput" placeholder="••••••" maxlength="6">
-        <button class="btn" onclick="checkAccess()">DECRYPT FIXED SCORES</button>
+        <button class="btn" onclick="checkAccess()">DECRYPT DATA</button>
     </div>
 
-    <div id="results-area">
-        <h2 style="color: #238636; text-align: center;">✅ Data Decrypted</h2>
+    <div id="loading-view" style="text-align: center;">
+        <div class="spinner"></div>
+        <h3 style="color: #f1e05a;">Establishing Secure Link...</h3>
+        <p style="font-size: 12px; color: #8b949e;">Bypassing Firewalls & Decrypting 82.00 Odds Package</p>
+    </div>
+
+    <div id="results-view">
+        <div class="odds-banner">
+            <small style="text-transform: uppercase; letter-spacing: 1px;">Total Accumulator Odds</small><br>
+            <span style="font-size: 34px;">82.00</span>
         </div>
+
+        <div class="match-card">
+            <h4 style="margin:0; color:#58a6ff;">Tolima vs. Deportivo Táchira</h4>
+            <div style="color:#f1e05a; font-weight:bold; margin-top:5px; font-size: 18px;">FIXED SCORE: 1 - 0</div>
+            <small style="color:#8b949e;">Reasoning: Tolima professional defensive home display.</small>
+        </div>
+
+        <div class="match-card">
+            <h4 style="margin:0; color:#58a6ff;">Bologna vs. Brann</h4>
+            <div style="color:#f1e05a; font-weight:bold; margin-top:5px; font-size: 18px;">FIXED SCORE: 2 - 0</div>
+            <small style="color:#8b949e;">Reasoning: Bologna superior record and aggregate lead.</small>
+        </div>
+
+        <div class="match-card">
+            <h4 style="margin:0; color:#58a6ff;">Genk vs. Dinamo Zagreb</h4>
+            <div style="color:#f1e05a; font-weight:bold; margin-top:5px; font-size: 18px;">FIXED SCORE: 2 - 1</div>
+            <small style="color:#8b949e;">Reasoning: High probability outcome based on counter-attack risk.</small>
+        </div>
+        
+        <p style="text-align: center; font-size: 11px; color: #8b949e; margin-top: 20px;">⚠️ DATA ENCRYPTED BY FW PRIVATE NETWORK</p>
+    </div>
 </div>
 
 <script>
-    // Security Logic
     function checkAccess() {
         const pin = document.getElementById('pinInput').value;
-        const errorBox = document.getElementById('error-msg');
+        const error = document.getElementById('error-msg');
         const inputField = document.getElementById('pinInput');
 
         if (pin === "211111") {
-            // Success Logic
+            // Success: Switch to Loading
             document.getElementById('auth-view').style.display = 'none';
-            document.getElementById('results-area').style.display = 'block';
+            document.getElementById('loading-view').style.display = 'block';
+
+            // Wait 2.5 seconds, then show results
+            setTimeout(() => {
+                document.getElementById('loading-view').style.display = 'none';
+                document.getElementById('results-view').style.display = 'block';
+            }, 2500);
         } else {
-            // Error Logic
-            errorBox.style.display = 'block';
-            inputField.classList.add('invalid-input');
-            inputField.value = ""; // Clear for retry
+            // Fail: Show Error
+            error.style.display = 'block';
+            inputField.style.borderColor = "#f85149";
+            inputField.value = ""; 
         }
     }
 </script>
 
 </body>
 </html>
-
