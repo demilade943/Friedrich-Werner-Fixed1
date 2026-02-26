@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friedrich Werner | Private Network</title>
+    <style>
+        /* Modern Dark Terminal Theme */
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .terminal { background: #161b22; border: 1px solid #30363d; border-radius: 12px; width: 100%; max-width: 450px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        
+        /* Fixture Cards */
+        .match-card { background: #0d1117; padding: 15px; border-radius: 8px; border-left: 4px solid #58a6ff; margin-bottom: 15px; }
+        .match-card h4 { margin: 0 0 5px 0; color: #f1e05a; }
+        .status { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b949e; }
+        
+        /* PIN & Error Styling */
+        input { width: 100%; padding: 14px; margin: 15px 0; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: white; text-align: center; font-size: 18px; letter-spacing: 4px; outline: none; }
+        .error-box { background: rgba(248, 81, 73, 0.1); border: 1px solid #f85149; color: #f85149; padding: 12px; border-radius: 6px; display: none; margin-bottom: 15px; font-size: 14px; text-align: center; }
+        .invalid-input { border-color: #f85149 !important; }
+        
+        .btn { background: #238636; color: white; border: none; width: 100%; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn:hover { background: #2ea043; }
+
+        /* Hidden Sections */
+        #results-area { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div id="auth-view">
+        <h2 style="text-align: center; margin-top: 0;">🔐 Private Network</h2>
+        
+        <div class="match-card">
+            <span class="status">Copa Libertadores</span>
+            <h4>Tolima vs. Deportivo Táchira</h4>
+        </div>
+
+        <div class="match-card">
+            <span class="status">UEFA Europa League</span>
+            <h4>Bologna vs. Brann</h4>
+        </div>
+
+        <div class="match-card" style="margin-bottom: 25px;">
+            <span class="status">UEFA Europa League</span>
+            <h4>Genk vs. Dinamo Zagreb</h4>
+        </div>
+
+        <div id="error-msg" class="error-box">⚠️ Invalid PIN. Please input right details.</div>
+        
+        <input type="password" id="pinInput" placeholder="••••••" maxlength="6">
+        <button class="btn" onclick="checkAccess()">DECRYPT FIXED SCORES</button>
+    </div>
+
+    <div id="results-area">
+        <h2 style="color: #238636; text-align: center;">✅ Data Decrypted</h2>
+        </div>
+</div>
+
+<script>
+    // Security Logic
+    function checkAccess() {
+        const pin = document.getElementById('pinInput').value;
+        const errorBox = document.getElementById('error-msg');
+        const inputField = document.getElementById('pinInput');
+
+        if (pin === "211111") {
+            // Success Logic
+            document.getElementById('auth-view').style.display = 'none';
+            document.getElementById('results-area').style.display = 'block';
+        } else {
+            // Error Logic
+            errorBox.style.display = 'block';
+            inputField.classList.add('invalid-input');
+            inputField.value = ""; // Clear for retry
+        }
+    }
+</script>
+
+</body>
+</html>
+
